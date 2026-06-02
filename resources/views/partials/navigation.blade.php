@@ -43,6 +43,12 @@
                 @endcan
 
                 <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('settings.*') ? 'active' : '' }}" href="{{ route('settings.index') }}">
+                        <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-settings"></i></span>
+                        <span class="nav-link-title">Settings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('ai.*') ? 'active' : '' }}" href="{{ route('ai.chat') }}">
                         <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-robot"></i></span>
                         <span class="nav-link-title">AI Assistant</span>

@@ -18,6 +18,7 @@ Auth::routes(['verify' => true]);
 Route::middleware('auth')->group(function () {
     Route::view('/dashboard', 'dashboard')->name('dashboard');
     Route::view('/ai', 'ai.chat')->name('ai.chat');
+    Route::view('/settings', 'settings.index')->name('settings.index');
 
     Route::get('/media', [MediaController::class, 'index'])
         ->middleware('permission:media.view')
