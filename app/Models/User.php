@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use Database\Factories\UserFactory;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -11,10 +14,10 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable implements HasMedia
+class User extends Authenticatable implements FilamentUser, HasMedia
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, HasRoles, InteractsWithMedia, Notifiable, Impersonate, Billable;
+    /** @use HasFactory<UserFactory> */
+    use Billable, HasFactory, HasRoles, Impersonate, InteractsWithMedia, Notifiable;
 
     protected $fillable = [
         'name',
@@ -33,6 +36,11 @@ class User extends Authenticatable implements HasMedia
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->hasRole('Administrator');
     }
 
     public function canImpersonate(): bool
@@ -78,6 +86,6 @@ class User extends Authenticatable implements HasMedia
             return true;
         }
 
-        return 0 < $plan->{$limitField};
+        return $plan->{$limitField} > 0;
     }
 }

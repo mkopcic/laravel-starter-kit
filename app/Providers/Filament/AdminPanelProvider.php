@@ -33,7 +33,6 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->brandName(config('app.name'))
             ->authGuard('web')
-            ->authorization(fn () => auth()->user()?->hasRole('Administrator'))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
