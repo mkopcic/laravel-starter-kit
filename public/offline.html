@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Offline</title>
+    <link href="/vendor/tabler/css/tabler.min.css" rel="stylesheet">
+    <script>if (!localStorage.getItem('tablerTheme')) { localStorage.setItem('tablerTheme', 'dark'); }</script>
+</head>
+<body class="d-flex flex-column">
+<script src="/vendor/tabler/js/tabler-theme.min.js"></script>
+<div class="page page-center">
+    <div class="container-tight py-4 text-center">
+        <div class="mb-3">
+            <i class="ti ti-wifi-off" style="font-size:4rem; opacity:0.4"></i>
+        </div>
+        <h1 class="h2">You're offline</h1>
+        <p class="text-secondary mt-2">Please check your connection and try again.</p>
+        <button onclick="window.location.reload()" class="btn btn-primary mt-3">Try again</button>
+    </div>
+</div>
+</body>
+</html>
