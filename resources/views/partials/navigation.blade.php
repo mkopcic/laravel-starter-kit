@@ -59,6 +59,28 @@
             </ul>
 
             <div class="mt-auto">
+                @role('Administrator')
+                <ul class="navbar-nav mb-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/telescope" target="_blank">
+                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-telescope"></i></span>
+                            <span class="nav-link-title">Telescope</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pulse" target="_blank">
+                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-activity"></i></span>
+                            <span class="nav-link-title">Pulse</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/horizon" target="_blank">
+                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-stack-2"></i></span>
+                            <span class="nav-link-title">Horizon</span>
+                        </a>
+                    </li>
+                </ul>
+                @endrole
                 @can('logs.view')
                 <ul class="navbar-nav">
                     <li class="nav-item">
