@@ -1,4 +1,6 @@
 *.log
+.ai/
+.claude/
 .DS_Store
 .env
 .env.backup
@@ -18,6 +20,8 @@
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
+/public/vendor
+/storage/debugbar
 /storage/*.key
 /storage/pail
 /vendor

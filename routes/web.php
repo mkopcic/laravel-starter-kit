@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\WebhookController;
@@ -18,6 +19,7 @@ Auth::routes(['verify' => true]);
 
 // Authenticated routes
 Route::middleware('auth')->group(function () {
+    Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::view('/dashboard', 'dashboard')->name('dashboard');
     Route::view('/ai', 'ai.chat')->name('ai.chat');
     Route::view('/settings', 'settings.index')->name('settings.index');

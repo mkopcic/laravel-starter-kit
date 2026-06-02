@@ -1,0 +1,37 @@
+{
+    "agents": [
+        "claude_code",
+        "copilot"
+    ],
+    "cloud": false,
+    "guidelines": true,
+    "mcp": true,
+    "nightwatch": false,
+    "packages": [
+        "filament/filament",
+        "spatie/laravel-medialibrary",
+        "spatie/laravel-backup",
+        "spatie/laravel-permission",
+        "fruitcake/laravel-debugbar"
+    ],
+    "sail": false,
+    "skills": [
+        "ai-sdk-development",
+        "cashier-stripe-development",
+        "laravel-best-practices",
+        "configuring-horizon",
+        "pulse-development",
+        "livewire-development",
+        "tailwindcss-development",
+        "laravel-backup",
+        "medialibrary-development",
+        "laravel-permission-development",
+        "debug-using-debugbar",
+        "eloquent-best-practices",
+        "laravel-patterns",
+        "laravel-security",
+        "laravel-specialist",
+        "laravel-tdd",
+        "laravel-verification"
+    ]
+}

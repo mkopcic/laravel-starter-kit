@@ -5,7 +5,7 @@
     <div class="row align-items-center">
         <div class="col"><h2 class="page-title">Users</h2></div>
         <div class="col-auto">
-            <a href="/admin/resources/users" class="btn btn-primary">
+            <a href="{{ route('filament.admin.resources.users.index') }}" class="btn btn-primary">
                 <i class="ti ti-layout-dashboard me-1"></i>Manage in Filament
             </a>
         </div>

@@ -26,6 +26,10 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('viewPulse', function ($user) {
             return $user->hasRole('Administrator');
         });
+
+        Gate::define('viewLogViewer', function ($user) {
+            return $user->hasRole('Administrator');
+        });
     }
 
     private function registerHealthChecks(): void
