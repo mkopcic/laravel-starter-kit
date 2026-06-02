@@ -1,58 +1,167 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Starter Kit
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A production-ready Laravel 13 starter kit with authentication, billing, roles, media, admin panel, and monitoring — all wired up and ready to go.
 
-## About Laravel
+## Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Layer | Package | Version |
+|---|---|---|
+| Framework | Laravel | 13.x |
+| UI Components | Tabler UI | latest |
+| Reactive UI | Livewire | 4.x |
+| Admin Panel | Filament | 5.x |
+| Roles & Permissions | spatie/laravel-permission | 8.x |
+| Billing | Laravel Cashier (Stripe) | 16.x |
+| Media | spatie/laravel-medialibrary | 11.x |
+| Activity Log | spatie/laravel-activitylog | 4.x |
+| Backups | spatie/laravel-backup | 10.x |
+| Health Checks | spatie/laravel-health | 1.x |
+| Impersonation | lab404/laravel-impersonate | 1.x |
+| Log Viewer | opcodesio/log-viewer | 3.x |
+| Monitoring | Telescope + Pulse + Horizon | latest |
+| Debug | fruitcake/laravel-debugbar | 4.x (dev) |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Auth** — Login, register, forgot/reset password, email verification (Laravel UI)
+- **Roles** — Administrator, Manager, User (spatie/permission + seeders)
+- **Billing** — Stripe subscriptions with Free/Pro/Enterprise plans (Laravel Cashier)
+- **Admin panel** — Filament 5 at `/admin`, restricted to Administrator role
+- **Impersonation** — Admins can impersonate any user
+- **Media library** — File uploads via spatie/medialibrary
+- **Notifications** — Welcome email, subscription events, admin alerts (queued)
+- **Monitoring** — Telescope (dev), Pulse (production), Horizon (queues)
+- **PWA** — manifest.webmanifest, service worker, offline page
+- **Dark mode** — Default dark, toggle in sidebar
 
-## Learning Laravel
+## Requirements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.3+
+- MySQL 8+ or PostgreSQL
+- Node.js 20+
+- Redis (for Horizon/queues in production)
+- Composer
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Installation
 
 ```bash
-composer require laravel/boost --dev
+git clone git@github.com:mkopcic/laravel-starter-kit.git my-project
+cd my-project
 
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+
+# Configure .env (database, mail, stripe...)
+
+php artisan migrate
+php artisan db:seed
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Default Credentials
 
-## Contributing
+After seeding:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Email | Password | Role |
+|---|---|---|
+| `admin@starter-kit.test` | `password` | Administrator |
+| `user@starter-kit.test` | `password` | User |
 
-## Code of Conduct
+## Environment Variables
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Key variables to configure in `.env`:
 
-## Security Vulnerabilities
+```env
+APP_NAME="My App"
+APP_URL=https://myapp.com
+ADMIN_EMAIL=admin@myapp.com
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# Database
+DB_CONNECTION=mysql
+DB_DATABASE=my_app
+DB_USERNAME=root
+DB_PASSWORD=secret
+
+# Stripe
+STRIPE_KEY=pk_live_...
+STRIPE_SECRET=sk_live_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+CASHIER_CURRENCY=eur
+
+# Mail
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.mailgun.org
+MAIL_PORT=587
+MAIL_USERNAME=...
+MAIL_PASSWORD=...
+MAIL_FROM_ADDRESS=hello@myapp.com
+
+# Queue (use redis in production)
+QUEUE_CONNECTION=redis
+```
+
+## Roles & Permissions
+
+| Role | Permissions |
+|---|---|
+| **Administrator** | All permissions + Filament admin panel |
+| **Manager** | users.view, media.view, media.manage |
+| **User** | media.view |
+
+Add/modify roles in `database/seeders/RolesSeeder.php`.
+
+## Billing Plans
+
+Three plans are seeded by default (Free/Pro/Enterprise). To activate Stripe billing:
+
+1. Create products and prices in your Stripe dashboard
+2. Set `stripe_price_id` on each plan in the database (or update `PlanSeeder`)
+3. Set up the Stripe webhook pointing to `/stripe/webhook`
+
+## Admin Panel
+
+Filament admin panel is available at `/admin`. Only users with the **Administrator** role can access it.
+
+Resources included:
+- `UserResource` — list, view, edit users
+- `PlanResource` — manage subscription plans
+
+## Monitoring
+
+| Tool | URL | Access |
+|---|---|---|
+| Telescope | `/telescope` | Administrator only |
+| Pulse | `/pulse` | Administrator only |
+| Horizon | `/horizon` | Administrator only |
+| Log Viewer | `/log-viewer` | `logs.view` permission |
+
+Telescope is enabled in all environments by default. Disable in production via `TELESCOPE_ENABLED=false` in `.env` or filter only exceptions.
+
+## Queue Worker
+
+```bash
+# Development
+php artisan queue:listen --tries=1
+
+# Production (via Horizon)
+php artisan horizon
+```
+
+## Development
+
+```bash
+composer run dev
+# Starts: php artisan serve + queue:listen + pail + npm run dev
+```
+
+## Roadmap
+
+- [x] Phase 1 — Base installation (auth, roles, billing, Tabler UI, PWA)
+- [x] Phase 2 — Admin panel (Filament, UserResource, PlanResource)
+- [ ] Phase 3 — Monitoring (Pulse dashboard, Horizon auth, health checks)
+- [ ] Phase 4 — AI integration (laravel/ai, Claude provider)
+- [ ] Phase 5 — SaaS extensions (Teams, API, 2FA, multi-tenancy)
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+MIT
