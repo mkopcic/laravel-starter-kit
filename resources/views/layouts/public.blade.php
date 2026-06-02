@@ -21,7 +21,7 @@
 <body class="antialiased">
     <script src="/vendor/tabler/js/tabler-theme.min.js"></script>
 
-    <div class="wrapper">
+    <div class="wrapper d-flex flex-column min-vh-100">
         <header class="navbar navbar-expand-md navbar-transparent d-none d-lg-flex d-print-none">
             <div class="container-xl">
                 <a href="{{ route('welcome') }}" class="navbar-brand navbar-brand-autodark">
@@ -38,11 +38,11 @@
             </div>
         </header>
 
-        <main>
+        <main class="flex-grow-1">
             @yield('content')
         </main>
 
-        <footer class="footer">
+        <footer class="footer mt-auto">
             <div class="container">
                 <div class="row text-center align-items-center flex-row-reverse">
                     <div class="col-lg-auto ms-lg-auto">

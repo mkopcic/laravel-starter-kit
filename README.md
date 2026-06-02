@@ -110,15 +110,56 @@ A production-ready Laravel 13 starter kit with authentication, billing, roles, m
 
 ---
 
+## Live Demo
+
+**[https://starter.bbk-osijek.hr](https://starter.bbk-osijek.hr)**
+
+| Email | Password | Role |
+|---|---|---|
+| `admin@starter-kit.test` | `password` | Administrator |
+| `user@starter-kit.test` | `password` | User |
+
+---
+
 ## Requirements
 
-- PHP 8.3+
-- MySQL 8+ or PostgreSQL 15+
+- PHP 8.3+ (tested on 8.4)
+- MySQL 8+ / MariaDB 10.6+
 - Node.js 20+ (for `npm run build`)
 - Redis (recommended for queues/Horizon in production)
 - Composer 2
 
-## Quick Start
+## Quick Start (Virtualmin / cPanel)
+
+Clone into the domain's `public_html`, then point the **DocumentRoot** to `public_html/public`:
+
+```apache
+DocumentRoot /home/<user>/public_html/public
+<Directory /home/<user>/public_html/public>
+    AllowOverride All
+    Require all granted
+</Directory>
+```
+
+```bash
+git clone git@github.com:mkopcic/laravel-starter-kit.git .
+composer install --no-dev --optimize-autoloader
+cp .env.example .env
+php artisan key:generate
+
+# Edit .env — set APP_URL, DB_*, STRIPE_*, ANTHROPIC_API_KEY...
+
+php artisan migrate --force
+php artisan db:seed --force
+
+npm install && npm run build
+php artisan storage:link
+php artisan config:cache && php artisan route:cache && php artisan view:cache
+```
+
+> **Note:** The `database/migrations/2026_06_02_084441_create_team_user_table.php` must run **after** `create_teams_table` — the timestamps in this repo already ensure correct order.
+
+## Quick Start (local)
 
 ```bash
 git clone git@github.com:mkopcic/laravel-starter-kit.git my-project
@@ -128,7 +169,7 @@ composer install
 cp .env.example .env
 php artisan key:generate
 
-# Edit .env — set DB, mail, Stripe, Anthropic...
+# Edit .env — set DB_*, MAIL_*, STRIPE_*, ANTHROPIC_API_KEY...
 
 php artisan migrate
 php artisan db:seed
@@ -136,13 +177,6 @@ php artisan db:seed
 npm install && npm run build
 php artisan serve
 ```
-
-## Default Credentials
-
-| Email | Password | Role |
-|---|---|---|
-| `admin@starter-kit.test` | `password` | Administrator |
-| `user@starter-kit.test` | `password` | User |
 
 ## Key Environment Variables
 
