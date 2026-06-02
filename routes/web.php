@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\MediaController;
+use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\WebhookController;
 use Illuminate\Support\Facades\Route;
 
 // Public pages
@@ -14,8 +17,9 @@ Auth::routes(['verify' => true]);
 // Authenticated routes
 Route::middleware('auth')->group(function () {
     Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::view('/ai', 'ai.chat')->name('ai.chat');
 
-    Route::get('/media', [\App\Http\Controllers\MediaController::class, 'index'])
+    Route::get('/media', [MediaController::class, 'index'])
         ->middleware('permission:media.view')
         ->name('media.index');
 
@@ -27,15 +31,15 @@ Route::middleware('auth')->group(function () {
     // Subscription & Billing
     Route::view('/pricing', 'subscription.pricing')->name('subscription.pricing');
     Route::view('/subscription', 'subscription.manage')->name('subscription.manage');
-    Route::post('/subscription/checkout', [\App\Http\Controllers\SubscriptionController::class, 'checkout'])->name('subscription.checkout');
-    Route::get('/subscription/success', [\App\Http\Controllers\SubscriptionController::class, 'success'])->name('subscription.success');
-    Route::get('/subscription/cancel', [\App\Http\Controllers\SubscriptionController::class, 'cancel'])->name('subscription.cancel');
-    Route::post('/subscription/resume', [\App\Http\Controllers\SubscriptionController::class, 'resume'])->name('subscription.resume');
-    Route::get('/billing-portal', [\App\Http\Controllers\SubscriptionController::class, 'billingPortal'])->name('billing.portal');
+    Route::post('/subscription/checkout', [SubscriptionController::class, 'checkout'])->name('subscription.checkout');
+    Route::get('/subscription/success', [SubscriptionController::class, 'success'])->name('subscription.success');
+    Route::get('/subscription/cancel', [SubscriptionController::class, 'cancel'])->name('subscription.cancel');
+    Route::post('/subscription/resume', [SubscriptionController::class, 'resume'])->name('subscription.resume');
+    Route::get('/billing-portal', [SubscriptionController::class, 'billingPortal'])->name('billing.portal');
 
     // Impersonation
     Route::impersonate();
 });
 
 // Stripe Webhook
-Route::post('/stripe/webhook', [\App\Http\Controllers\WebhookController::class, 'handleWebhook'])->name('stripe.webhook');
+Route::post('/stripe/webhook', [WebhookController::class, 'handleWebhook'])->name('stripe.webhook');
