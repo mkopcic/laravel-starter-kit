@@ -18,6 +18,7 @@
         }
     </script>
 
+    @vite(['resources/js/app.js'])
     @livewireStyles
     @stack('styles')
 </head>
@@ -30,17 +31,16 @@
         <div class="page-wrapper">
             <div class="page-body">
                 <div class="container-xl">
-                    @if (session('success'))
-                        <div class="alert alert-success alert-dismissible mt-3" role="alert">
-                            {{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    @endif
-                    @if (session('error'))
-                        <div class="alert alert-danger alert-dismissible mt-3" role="alert">
-                            {{ session('error') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
+                    @if (session('success') || session('error'))
+                        <script>
+                            window.__pendingToasts = window.__pendingToasts || [];
+                            @if (session('success'))
+                                window.__pendingToasts.push({ message: @json(session('success')), type: 'success' });
+                            @endif
+                            @if (session('error'))
+                                window.__pendingToasts.push({ message: @json(session('error')), type: 'error', title: 'Error' });
+                            @endif
+                        </script>
                     @endif
 
                     @hasSection('content')

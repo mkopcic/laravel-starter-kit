@@ -56,8 +56,6 @@ class RegisterController extends Controller
 
     /**
      * Create a new user instance after a valid registration.
-     *
-     * @return User
      */
     protected function create(array $data): User
     {
@@ -69,10 +67,9 @@ class RegisterController extends Controller
 
         $user->assignRole('User');
 
-        $user->notify(new \App\Notifications\NewUserRegistered);
-
-        \Illuminate\Support\Facades\Notification::route('mail', config('app.admin_email'))
-            ->notify(new \App\Notifications\AdminNewUser($user->name, $user->email));
+        // Welcome + admin notifications are dispatched by the
+        // SendNewUserNotifications listener on the Registered event,
+        // which RegistersUsers fires right after this method returns.
 
         return $user;
     }

@@ -72,28 +72,36 @@
             </ul>
 
             <div class="mt-auto">
+                @php($monitoring = app(\App\Settings\MonitoringSettings::class))
                 @role('Administrator')
                 <ul class="navbar-nav mb-1">
+                    @if($monitoring->telescope)
                     <li class="nav-item">
                         <a class="nav-link" href="/telescope" target="_blank">
                             <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-telescope"></i></span>
                             <span class="nav-link-title">Telescope</span>
                         </a>
                     </li>
+                    @endif
+                    @if($monitoring->pulse)
                     <li class="nav-item">
                         <a class="nav-link" href="/pulse" target="_blank">
                             <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-activity"></i></span>
                             <span class="nav-link-title">Pulse</span>
                         </a>
                     </li>
+                    @endif
+                    @if($monitoring->horizon)
                     <li class="nav-item">
                         <a class="nav-link" href="/horizon" target="_blank">
                             <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-stack-2"></i></span>
                             <span class="nav-link-title">Horizon</span>
                         </a>
                     </li>
+                    @endif
                 </ul>
                 @endrole
+                @if($monitoring->logViewer)
                 @can('logs.view')
                 <ul class="navbar-nav">
                     <li class="nav-item">
@@ -104,6 +112,7 @@
                     </li>
                 </ul>
                 @endcan
+                @endif
 
                 <div class="d-flex py-3 border-top">
                     <div class="d-flex align-items-center gap-2 flex-grow-1">

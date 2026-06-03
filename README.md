@@ -26,6 +26,8 @@ A production-ready Laravel 13 starter kit with authentication, billing, roles, m
 | AI | laravel/ai (Anthropic Claude) | 0.x |
 | API Auth | Laravel Sanctum | 4.x |
 | 2FA | pragmarx/google2fa | 9.x |
+| Settings | spatie/laravel-settings | 3.x |
+| Alerts | SweetAlert2 (npm) | 11.x |
 
 ## Features
 
@@ -39,6 +41,8 @@ A production-ready Laravel 13 starter kit with authentication, billing, roles, m
 - `Manager` — user view, media management
 - `User` — basic access
 - Spatie permission middleware (`role:`, `permission:`) registered globally
+- **Admin UI** — `RoleResource` and `PermissionResource` in Filament (`Access Control` group) to manage roles, assign permissions, and edit permissions (gated by `roles.manage`)
+- User role assignment + role badge/filter in the Filament `UserResource`
 
 ### Billing (Stripe)
 - Three seeded plans: Free / Pro / Enterprise
@@ -100,6 +104,28 @@ A production-ready Laravel 13 starter kit with authentication, billing, roles, m
 - `manifest.webmanifest`, `sw.js`, `offline.html`
 - Tabler-styled offline page
 - Caches CSS/JS/fonts for offline use
+
+### Feature Toggles (admin)
+- `MonitoringSettings` (spatie/laravel-settings) stores which dev tools are enabled
+- Filament admin page **System → Monitoring** (`/admin/manage-monitoring`) with toggles for Telescope, Pulse, Horizon and Log Viewer (gated by `settings.manage`)
+- Each tool's access gate requires `Administrator` **and** the matching toggle; disabled tools are hidden from the sidebar and return 403
+
+### Activity Log (spatie/activitylog)
+- `LogsActivity` on all models (`User`, `Plan`, `Team`, `TeamInvitation`, `ContactSubmission`)
+- Logs only dirty attributes, skips empty logs, never logs sensitive fields (password, remember_token, invitation token)
+- Each model uses a named log (`user`, `plan`, `team`, …) for easy filtering
+
+### Auth Events & Notifications
+- Event listeners (registered in `AppServiceProvider`):
+  - `Registered` → `SendNewUserNotifications`: welcome email to the user (with dashboard link) + `AdminNewUser` email to `ADMIN_EMAIL`
+  - `Login` → `LogSuccessfulLogin`: activity-log entry (IP, user-agent) + `AdminAuthActivity` email to admin
+  - `Logout` → `LogSuccessfulLogout`: activity-log entry + admin email
+- All registration/auth emails use responsive **Tabler-styled HTML templates** in `resources/views/emails/`
+
+### Frontend UX
+- **SweetAlert2** (installed via npm, bundled by Vite into `resources/js/app.js`, loaded globally via `@vite`)
+  - Delete confirmations: add `data-confirm-delete` to any link/button/form (optional `data-confirm-title` / `data-confirm-text`)
+- **Tabler/Bootstrap toasts**: `window.showToast(message, type, title?)`; session `success`/`error` flashes auto-render as toasts globally
 
 ### Other
 - Contact form with `ContactSubmission` model
@@ -291,6 +317,7 @@ routes/
 - [x] Phase 3 — Monitoring (Telescope, Pulse, Horizon, health checks, backups, schedule)
 - [x] Phase 4 — AI integration (laravel/ai, Claude, AiChat Livewire component)
 - [x] Phase 5 — SaaS extensions (Teams, Sanctum API v1, 2FA, Settings page)
+- [x] Phase 6 — Access control UI (Role/Permission resources), monitoring feature toggles, activity logging on all models, auth event notifications + Tabler HTML emails, SweetAlert2 + Tabler toasts
 
 ## License
 

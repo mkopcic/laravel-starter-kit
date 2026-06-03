@@ -24,11 +24,12 @@ class AdminNewUser extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('[' . config('app.name') . '] New user registered')
-            ->line('A new user has registered.')
-            ->line('**Name:** ' . $this->userName)
-            ->line('**Email:** ' . $this->userEmail)
-            ->action('View Users', route('admin.users'));
+            ->subject('['.config('app.name').'] New user registered')
+            ->view('emails.admin-new-user', [
+                'userName' => $this->userName,
+                'userEmail' => $this->userEmail,
+                'usersUrl' => route('admin.users'),
+            ]);
     }
 
     public function toArray(object $notifiable): array
